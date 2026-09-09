@@ -2,7 +2,23 @@
 
 OpenSocrates connects supported host surfaces to an authored reasoning catalog while keeping selection bounded, local, and fail-open.
 
-## Runtime flow
+## Current decision-point flow
+
+The v1.3 default Claude/Codex submission hook delivers discovery guidance. The
+active agent requests eligible methods when a judgment needs them, including later
+judgments within the same request. The content-only native decision command uses
+declared features, emits full canonical content and starts no separate model or
+network request. Mechanical work returns no intervention. `--stream` retains
+volatile availability state, invalidated by a context/epoch change or process end.
+Reading acknowledgments are `agent_reported`; actual application stays unverified.
+
+Other hosts keep their documented skill/bridge delivery model. See the current
+[delivery guide](https://github.com/ParkerHwang/OpenSocrates/blob/main/docs/decision-points.md).
+
+## Retained legacy adapter flow
+
+The selector subprocess and artifact lifecycle below describe the compatibility
+adapter, not the default v1.3 decision-point path.
 
 ```text
 User request

@@ -1,6 +1,6 @@
 # OpenSocrates
 
-OpenSocrates is a local, open-source reasoning framework for Claude and Codex. It detects requests that benefit from deliberate reasoning, selects relevant systems from an authored catalog of 48 methods, and supplies the complete selected procedures to the active task. Straightforward factual or mechanical work can pass through unchanged.
+OpenSocrates is a local, open-source reasoning framework for Claude, Codex, OpenCode, Grok Build, Cursor and Google Antigravity. It provides 48 authored reasoning methods with complete English and Korean procedures. Agents retrieve eligible methods when a judgment changes; factual or mechanical work can pass through unchanged.
 
 > This wiki is the conceptual and operational guide. The repository README, SECURITY.md, CONTRIBUTING.md, tagged releases, and versioned source remain authoritative. If the wiki and a tagged release disagree, follow the tagged release documentation.
 
@@ -16,12 +16,16 @@ OpenSocrates is a local, open-source reasoning framework for Claude and Codex. I
 
 ## What OpenSocrates does
 
-1. Receives a submitted request through a supported Claude or Codex surface.
-2. Starts a fresh host-native selector with bounded inputs and no persistent selector session.
-3. Decides whether deliberate reasoning would help and, when needed, chooses relevant authored methods.
-4. Writes the complete selected content to an owner-only temporary Markdown artifact.
-5. Adds bounded context instructing the active task to read and apply that content.
-6. Cleans up turn and session artifacts through the host lifecycle.
+1. Supplies discovery guidance through the host's supported entry point.
+2. Retrieves eligible complete methods when the active agent encounters a judgment.
+3. Reconsiders the selection when the judgment changes within the same request.
+4. Preserves the user's goals, permissions, evidence requirements and completion conditions.
+5. Keeps selection, delivery, agent-reported reading and actual application distinct.
+
+The v1.3.1 one-shot native command accepts a complete multi-line JSON document;
+`--stream` accepts one JSON object per line. The default decision route adds no
+separate selector model call. The older selector/artifact adapter remains available
+for compatibility and is described separately in [[Architecture]].
 
 The integration fails open: a timeout, unavailable selector, invalid output, unsafe context, or non-intervention decision does not block the user's task.
 
@@ -29,7 +33,7 @@ The integration fails open: a timeout, unavailable selector, invalid output, uns
 
 - **Selective, not universal:** intervene only when structured reasoning is useful.
 - **Complete procedures:** use authored theory, steps, and examples rather than method-name hints.
-- **Grounded application:** supported Claude hook surfaces verify that the selected artifact was read before accepting the grounding receipt.
+- **Evidence boundaries:** the retained legacy Claude adapter can verify a read callback; the current decision route keeps `applied: unverified` and does not certify semantic application.
 - **Local integration:** OpenSocrates has no backend, adds no telemetry, and uses the user's existing host login.
 - **Bounded claims:** implementation, local validation, release validation, and live host receipts are reported as different evidence levels.
 - **Privacy by construction:** OpenSocrates records do not retain raw prompts, transcripts, credentials, workspace content, or selector reasoning.
@@ -51,7 +55,11 @@ The integration fails open: a timeout, unavailable selector, invalid output, uns
 
 ## Current development
 
-The stable release is listed under [GitHub Releases](https://github.com/ParkerHwang/OpenSocrates/releases). Active work is developed through issues and pull requests; draft work must not be interpreted as released behavior. The current v1.2 direction includes question-led interventions and a more explicit, provenance-preserving adjudication framework, both still subject to review and release gates.
+The current patch is [v1.3.1](https://github.com/ParkerHwang/OpenSocrates/releases/tag/v1.3.1).
+Read the [release record](https://github.com/ParkerHwang/OpenSocrates/blob/main/docs/v1.3.1-release.md)
+and [official homepage](https://opensocrates.parker-j-hwang.chatgpt.site).
+Historical model evaluations retain their failures and source identities; this patch
+makes no general quality, speed or cost improvement claim.
 
 ## Getting help
 

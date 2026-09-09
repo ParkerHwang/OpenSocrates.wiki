@@ -6,11 +6,13 @@ Host capabilities are intentionally reported per surface. Shared code or a succe
 
 | Host surface | Automatic selection | Explicit user entry | Current evidence boundary |
 |---|---:|---|---|
-| Codex CLI and Desktop | Yes, after one-time in-app hook approval | OpenSocrates plugin | Package and launcher release-validated on Apple-silicon macOS; live hook-delivery receipt not yet captured |
-| Claude Code CLI | Yes, through `UserPromptSubmit` | `/opensocrates` | Locally validated on Apple-silicon macOS |
-| Claude Code desktop app | Yes, where Claude Code plugins run | `/opensocrates` | Authenticated hook lifecycle locally validated |
-| Claude Cowork | Yes, in tested local plugin upload | `/opensocrates` | Native hook lifecycle locally validated; direct upload, no marketplace sync |
-| Claude web and Desktop Chat | No hooks | `/opensocrates` skill | Live skill upload and invocation validated; no automatic selection |
+| Codex CLI and Desktop | Discovery hook after approval; agent-directed decision retrieval | OpenSocrates plugin | Native package checks; historical P11 in-request native observation; current GUI and submit-hook delivery unverified |
+| Claude Code CLI / desktop Local / Cowork | Discovery where plugin hooks run; agent-directed retrieval | `/opensocrates:opensocrates` | Current package contracts; older live receipts do not validate the new flow |
+| Claude web and Desktop Chat | No hooks | `/opensocrates` standalone skill | Archive export and reference integrity; current cloud upload/activation unvalidated |
+| Google Antigravity | Explicit skill | `opensocrates` | Generated package contracts |
+| Cursor | Skill discovery | `/opensocrates` | Generated package contracts |
+| Grok Build | Native skill discovery | `/opensocrates` | Current package contracts; prior live evidence is historical |
+| OpenCode | Existing same-turn bridge and native fallback | `opensocrates` | Package/bridge regression; current live behavior unvalidated |
 
 The native plugin launchers in the current release support `darwin-arm64` only. macOS Intel, Linux, and Windows launchers and runtimes are not shipped or supported by the current stable release.
 
@@ -25,17 +27,17 @@ The native plugin launchers in the current release support `darwin-arm64` only. 
 ## Install all detected hosts
 
 ```sh
-npx --yes opensocrates@1.1.5 install --host all
+npx --yes opensocrates@1.3.1 install --host all
 ```
 
-The all-host path performs every preflight before activation, verifies and stages both packages, and applies one transaction. If one host activation fails, already changed hosts are restored.
+The all-host path performs every preflight before activation, verifies and stages the ready host packages, and applies one transaction. If one host activation fails, already changed hosts are restored.
 
 Use the same scope for lifecycle commands:
 
 ```sh
-npx --yes opensocrates@1.1.5 status --host all
-npx --yes opensocrates@1.1.5 update --host all
-npx --yes opensocrates@1.1.5 remove --host all
+npx --yes opensocrates@1.3.1 status --host all
+npx --yes opensocrates@1.3.1 update --host all
+npx --yes opensocrates@1.3.1 remove --host all
 ```
 
 > Replace the pinned version above with the current version shown in [GitHub Releases](https://github.com/ParkerHwang/OpenSocrates/releases) or the repository README. This page does not supersede tagged release instructions.
@@ -44,11 +46,11 @@ npx --yes opensocrates@1.1.5 remove --host all
 
 ```sh
 # Codex is the backward-compatible default
-npx --yes opensocrates@1.1.5 install
-npx --yes opensocrates@1.1.5 install --host codex
+npx --yes opensocrates@1.3.1 install
+npx --yes opensocrates@1.3.1 install --host codex
 
 # Claude
-npx --yes opensocrates@1.1.5 install --host claude
+npx --yes opensocrates@1.3.1 install --host claude
 ```
 
 A host-specific update can intentionally create version drift. A later `update --host all` reconciles all hosts recorded in desired state.
@@ -58,9 +60,9 @@ A host-specific update can intentionally create version drift. A later `update -
 Automatic updates are opt-in. On macOS, a LaunchAgent performs a bounded hourly poll while desired-state policy applies the configured update interval, 24 hours by default, with jitter and a single-instance lock.
 
 ```sh
-npx --yes opensocrates@1.1.5 auto-update enable --host all
-npx --yes opensocrates@1.1.5 auto-update status --host all
-npx --yes opensocrates@1.1.5 auto-update disable --host all
+npx --yes opensocrates@1.3.1 auto-update enable --host all
+npx --yes opensocrates@1.3.1 auto-update status --host all
+npx --yes opensocrates@1.3.1 auto-update disable --host all
 ```
 
 Major-version upgrades are blocked unless explicitly allowed. Updater receipts contain only bounded lifecycle result fields; they do not record prompts, transcripts, credentials, or workspace paths.

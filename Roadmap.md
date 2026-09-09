@@ -4,20 +4,25 @@ This page communicates direction, not a release promise. The GitHub Project, ope
 
 ## Current stable baseline
 
-OpenSocrates 1.1.5 provides:
+OpenSocrates 1.3.1 provides:
 
 - 48 authored reasoning systems;
 - one user-facing Claude entry;
-- automatic selection on supported hook surfaces;
-- a Claude grounding gate with bounded repair;
-- coordinated Claude and Codex lifecycle management;
+- agent-directed retrieval at changing judgment points;
+- complete EN/KO methods and presentation-only Guided rules;
+- coordinated lifecycle management across six host packages;
+- bounded multi-line JSON input and persistent NDJSON decisions;
+- platform immutability checks for new release publication;
 - checksum and installed-inventory diagnostics;
 - opt-in automatic updates on Apple-silicon macOS;
 - no OpenSocrates backend, telemetry, or API key.
 
 See [Releases](https://github.com/ParkerHwang/OpenSocrates/releases) for the exact current stable version and assets.
 
-## v1.2 development themes
+## Historical v1.2 development themes
+
+The following paragraphs preserve earlier proposal context. They are not current
+draft status; consult merged PR #88 and the v1.3.1 release record for shipped scope.
 
 ### Question-led interventions
 

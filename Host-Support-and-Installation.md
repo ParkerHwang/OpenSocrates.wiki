@@ -16,6 +16,8 @@ Native Windows Claude Code is outside v1.5 scope. Cursor, Grok Build, OpenCode,
 and retired legacy integrations are not current install targets. CLI, Desktop,
 Chat, Cowork, workspace, and global behavior require their own evidence.
 
+After installing, use the **[illustrated setup guide](https://github.com/ParkerHwang/OpenSocrates/blob/main/docs/setup-guide.md)** / **[화면으로 보는 설정 가이드](https://github.com/ParkerHwang/OpenSocrates/blob/main/docs/setup-guide.ko.md)** for per-host settings, completion checks and a request you can paste into an agent. The screenshots cover Mac Claude and Antigravity; Codex uses its official CLI hook-review route.
+
 ## Codex
 
 ```sh

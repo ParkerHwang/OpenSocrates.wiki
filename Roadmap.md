@@ -1,93 +1,60 @@
 # Roadmap
 
-This page communicates direction, not a release promise. The GitHub Project, open issues, pull requests, and tagged releases are the source of truth for execution status.
+This page describes direction, not a release promise. Tagged releases, versioned
+source, issues, and current PRs determine execution status.
 
-## Current stable baseline
+## v1.5.0 scope
 
-OpenSocrates 1.3.1 provides:
+- Preserve the 48 authored methods, 96 complete EN/KO procedure bodies, and v1.4
+  Codex foundation on Apple-silicon Mac and Windows x64.
+- Add supplemental reader guidance for source reconciliation, stakeholder
+  context, understandable conclusions, and practical messages.
+- Add native Claude entry on Apple-silicon Mac, a portable content-only Claude
+  account skill, and Antigravity workspace/global content on Mac/Windows x64.
+- Use `Powered by OpenSocrates` only after an eligible canonical method was read
+  in full and actually applied; keep internal identities and evidence boundaries.
+- Preserve owned lifecycle operations, privacy, fail-open behavior, and rollback.
 
-- 48 authored reasoning systems;
-- one user-facing Claude entry;
-- agent-directed retrieval at changing judgment points;
-- complete EN/KO methods and presentation-only Guided rules;
-- coordinated lifecycle management across six host packages;
-- bounded multi-line JSON input and persistent NDJSON decisions;
-- platform immutability checks for new release publication;
-- checksum and installed-inventory diagnostics;
-- opt-in automatic updates on Apple-silicon macOS;
-- no OpenSocrates backend, telemetry, or API key.
-
-See [Releases](https://github.com/ParkerHwang/OpenSocrates/releases) for the exact current stable version and assets.
-
-## Historical v1.2 development themes
-
-The following paragraphs preserve earlier proposal context. They are not current
-draft status; consult merged PR #88 and the v1.3.1 release record for shipped scope.
-
-### Question-led interventions
-
-Active draft work adds three authored teacher questions in English and Korean for each reasoning method, placing those questions before the complete grounded procedure. The intended outcome is to lead an intervention with useful inquiry while retaining full method content and existing grounding, artifact, and hook-budget constraints.
-
-Tracking PR: [#68, feat: lead interventions with teacher questions](https://github.com/ParkerHwang/OpenSocrates/pull/68)
-
-### Provenance-preserving adjudication
-
-Active draft work freezes bilingual adjudication packets for a historical issue result set, preserves independent reviews and substantive disagreements, and publishes a maintainer-authorized provisional development policy with deterministic validation.
-
-The records are provisional AI-assisted development adjudication. They are not human gold, final held-out labels, or evidence that answer quality improved.
-
-Tracking PR: [#69, eval: finalize provisional v1.2 adjudication](https://github.com/ParkerHwang/OpenSocrates/pull/69)
+Windows native Claude Code, dedicated coding-specialist support, project memory,
+and broad orchestration are outside this version. `--host all` remains Codex.
+See [v1.5.0](https://github.com/ParkerHwang/OpenSocrates/releases/tag/v1.5.0)
+and the [README](https://github.com/ParkerHwang/OpenSocrates#readme) for release scope.
 
 ## Ongoing priorities
 
-1. **Grounding integrity**  
-   Keep full selected procedures readable and verify the strongest claim each host surface can support without overstating semantic grounding.
+1. **Reader usefulness:** preserve what sources say, settled follow-ups, unknowns,
+   and the authority needed before a draft makes a commitment.
+2. **Host truthfulness:** qualify each live surface and account origin separately;
+   keep installation, loading, full reads, application, and outcomes distinct.
+3. **Lifecycle safety:** preserve unrelated settings, owned removal, disabled state,
+   transactional recovery, and platform-specific filesystem boundaries.
+4. **Canonical integrity:** keep bilingual procedures, IDs, revisions, generators,
+   and package identities reproducible without rewriting authored methods.
+5. **Evaluation rigor:** preserve failures and disagreements, then assess practical
+   usefulness with a stated protocol rather than infer improvement from guide checks.
 
-2. **Host truthfulness**  
-   Capture live, versioned receipts for each claimed surface, especially Codex hook delivery, and retain `unknown` where evidence is missing.
+Candidate work needs an issue, acceptance criteria, scope, and evidence plan
+before it becomes scheduled. Relevant follow-ups include broader supported-host
+matrices, fresh-conversation workspace/global qualification, separate Chat and
+Cowork observations, and confirmation-grade held-out quality evaluation.
+No general quality, speed, or cost advantage is established by the release.
 
-3. **Transactional lifecycle**  
-   Preserve all-host preflight, staging, activation, rollback, desired-state reconciliation, and clean removal across updates.
+## Historical direction
 
-4. **Privacy and cleanup**  
-   Keep raw prompts, transcripts, credentials, workspace content, and selector reasoning out of OpenSocrates records; test cleanup after normal and missing lifecycle events.
-
-5. **Reproducible content**  
-   Maintain canonical authored sources, bilingual alignment, deterministic generation, schema validation, and bounded hook payloads.
-
-6. **Evaluation rigor**  
-   Separate provisional development policy from confirmation-grade evaluation; preserve blinded judgments, disagreements, provenance, and explicit claim boundaries.
-
-7. **Portability**  
-   Treat platforms beyond the shipped Apple-silicon macOS native boundary as future work until launchers, packages, tests, and live evidence exist.
-
-## Candidate future work
-
-Candidate work must be converted into an issue with acceptance criteria before it is treated as scheduled:
-
-- capture a privacy-safe live Codex hook-delivery receipt;
-- expand clean-machine matrices across supported host versions;
-- measure question-led intervention quality without conflating engagement with answer quality;
-- design confirmation-grade held-out evaluation after provisional adjudication;
-- evaluate portable launcher/runtime packaging for additional operating systems and architectures;
-- improve contributor onboarding without duplicating authoritative README and repository docs.
-
-## Release gates
-
-A roadmap item does not graduate to stable support until:
-
-- implementation and generated content are complete;
-- repository checks pass;
-- security, privacy, rollback, and cleanup boundaries are reviewed;
-- required authenticated or clean-machine evidence exists;
-- user-facing support claims match that evidence;
-- the pull request is reviewed and merged;
-- a tagged release publishes the corresponding assets and documentation.
+Earlier v1.2 question-led intervention and adjudication work is retained in
+[PR #68](https://github.com/ParkerHwang/OpenSocrates/pull/68) and
+[PR #69](https://github.com/ParkerHwang/OpenSocrates/pull/69), with its versioned
+evidence and limitations. Those records are not current draft status or human gold.
+The six-host v1.3 integrations were retired in v1.4; v1.5's new Claude and
+Antigravity profiles do not restore the old adapters or their receipt gates.
+The earlier coding/memory/orchestration v1.5 candidate, PR #95, was withdrawn in
+full and is not an implementation baseline.
 
 ## Follow progress
 
-- [Open issues](https://github.com/ParkerHwang/OpenSocrates/issues)
+- [Issues](https://github.com/ParkerHwang/OpenSocrates/issues)
 - [Pull requests](https://github.com/ParkerHwang/OpenSocrates/pulls)
 - [Releases](https://github.com/ParkerHwang/OpenSocrates/releases)
+- [Changelog](https://github.com/ParkerHwang/OpenSocrates/blob/main/CHANGELOG.md)
 - [OpenSocrates Development project](https://github.com/ParkerHwang/OpenSocrates/projects)
 - [[Development-and-Release-Workflow]]

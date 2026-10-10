@@ -1,69 +1,60 @@
 # OpenSocrates
 
-OpenSocrates is a local, open-source reasoning framework for Claude, Codex, OpenCode, Grok Build, Cursor and Google Antigravity. It provides 48 authored reasoning methods with complete English and Korean procedures. Agents retrieve eligible methods when a judgment changes; factual or mechanical work can pass through unchanged.
+OpenSocrates helps the active agent produce results a person can understand,
+judge, and use. Version 1.5.0 preserves 48 authored reasoning methods and all
+96 English/Korean procedure bodies. Supplemental reader guidance connects
+conclusions to their sources, stakeholder context, and useful next actions.
 
-> This wiki is the conceptual and operational guide. The repository README, SECURITY.md, CONTRIBUTING.md, tagged releases, and versioned source remain authoritative. If the wiki and a tagged release disagree, follow the tagged release documentation.
+The release supports Codex on Apple-silicon Mac and Windows x64, native Claude
+Code on Apple-silicon Mac, portable Claude account skills, and Antigravity
+workspace/global content on Mac and Windows x64. Dedicated coding-specialist,
+project-memory, and broad orchestration features are outside v1.5.
+
+> The Wiki provides orientation. Tagged release documentation, versioned source,
+> SECURITY.md, CONTRIBUTING.md, and AGENTS.md remain authoritative. Implementation,
+> installation, live delivery, application, and useful outcomes are distinct.
 
 ## Start here
 
-- **Install or upgrade:** [README](https://github.com/ParkerHwang/OpenSocrates#install)
-- **Understand the system:** [[Architecture]]
-- **Check host behavior and limitations:** [[Host-Support-and-Installation]]
-- **Contribute safely:** [[Development-and-Release-Workflow]]
-- **Interpret validation claims:** [[Validation-and-Evidence]]
-- **See active direction:** [[Roadmap]]
+- **Install or update:** [[Host-Support-and-Installation]]
+- **Understand delivery and grounding:** [[Architecture]]
+- **Interpret verification claims:** [[Validation-and-Evidence]]
+- **Contribute and release:** [[Development-and-Release-Workflow]]
+- **See priorities and historical direction:** [[Roadmap]]
+- **Canonical overview:** [README](https://github.com/ParkerHwang/OpenSocrates#readme)
+- **Release files:** [v1.5.0](https://github.com/ParkerHwang/OpenSocrates/releases/tag/v1.5.0)
 - **Report a vulnerability:** [SECURITY.md](https://github.com/ParkerHwang/OpenSocrates/blob/main/SECURITY.md)
 
-## What OpenSocrates does
+## How it helps
 
-1. Supplies discovery guidance through the host's supported entry point.
-2. Retrieves eligible complete methods when the active agent encounters a judgment.
-3. Reconsiders the selection when the judgment changes within the same request.
-4. Preserves the user's goals, permissions, evidence requirements and completion conditions.
-5. Keeps selection, delivery, agent-reported reading and actual application distinct.
+The active agent retrieves the smallest sufficient eligible method set when a
+judgment materially changes. It reads complete canonical procedures, checks
+their applicability and stop conditions, and preserves the user's goals,
+permissions, constraints, and requested output. Mechanical work needs no added
+reasoning ceremony. A failed or unavailable entry does not block ordinary work.
 
-The v1.3.1 one-shot native command accepts a complete multi-line JSON document;
-`--stream` accepts one JSON object per line. The default decision route adds no
-separate selector model call. The older selector/artifact adapter remains available
-for compatibility and is described separately in [[Architecture]].
+Reader guidance helps reconcile dated sources, preserve settled facts and
+unknowns, explain differing stakeholder perspectives, and write practical
+messages without inventing motives, owners, or commitments. It supplements the
+authored procedures rather than rewriting them.
 
-The integration fails open: a timeout, unavailable selector, invalid output, unsafe context, or non-intervention decision does not block the user's task.
+After an eligible canonical method is read in full and actually applied, the
+final answer uses the exact line `Powered by OpenSocrates`, unchanged across
+languages. Reader guidance alone does not qualify. The footer is attribution,
+not independent application evidence or proof of a better result.
 
-## Project principles
+## Project boundaries
 
-- **Selective, not universal:** intervene only when structured reasoning is useful.
-- **Complete procedures:** use authored theory, steps, and examples rather than method-name hints.
-- **Evidence boundaries:** the retained legacy Claude adapter can verify a read callback; the current decision route keeps `applied: unverified` and does not certify semantic application.
-- **Local integration:** OpenSocrates has no backend, adds no telemetry, and uses the user's existing host login.
-- **Bounded claims:** implementation, local validation, release validation, and live host receipts are reported as different evidence levels.
-- **Privacy by construction:** OpenSocrates records do not retain raw prompts, transcripts, credentials, workspace content, or selector reasoning.
-- **Fail-open availability:** OpenSocrates does not execute the user's requested task and does not prevent the host from continuing when selection is unavailable.
+- No OpenSocrates backend, telemetry, separate account, or API key.
+- No raw prompts, transcripts, credentials, screenshots, workspace content, or
+  hidden reasoning in OpenSocrates records.
+- Host login, permissions, conversation storage, and service terms still apply.
+- Canonical Method IDs, revisions, and content identities remain available in
+  the current context and existing permitted evidence; the footer adds no logging.
+- No general quality, token-cost, or latency improvement is claimed.
 
-## Repository map
-
-| Path | Purpose |
-|---|---|
-| `src/opensocrates/` | Shared Python runtime and selectors |
-| `content/` | Policies, localized messages, and 48 authored methods |
-| `plugin-src/claude/` | Claude plugin templates |
-| `plugin-src/codex/` | Codex plugin templates |
-| `schemas/source/` | Canonical schema definitions |
-| `schemas/v1/` | Generated public schemas |
-| `installer/` | Dependency-free Node.js installer |
-| `tools/` | Build, validation, lifecycle, security, and release tooling |
-| `docs/` | Reproducible validation procedures and evidence receipts |
-
-## Current development
-
-The current patch is [v1.3.1](https://github.com/ParkerHwang/OpenSocrates/releases/tag/v1.3.1).
-Read the [release record](https://github.com/ParkerHwang/OpenSocrates/blob/main/docs/v1.3.1-release.md)
-and [official homepage](https://opensocrates.parker-j-hwang.chatgpt.site).
-Historical model evaluations retain their failures and source identities; this patch
-makes no general quality, speed or cost improvement claim.
-
-## Getting help
-
-- Use a [bug report](https://github.com/ParkerHwang/OpenSocrates/issues/new) for reproducible failures.
-- Use a feature request for a concrete user need and expected behavior.
-- Do not include prompts, transcripts, credentials, private workspace paths, or other sensitive material in public reports.
-- Use the private process in [SECURITY.md](https://github.com/ParkerHwang/OpenSocrates/blob/main/SECURITY.md) for vulnerabilities.
+See the [Mac guide](https://github.com/ParkerHwang/OpenSocrates/blob/main/docs/macos-v1.5.md),
+[Windows guide](https://github.com/ParkerHwang/OpenSocrates/blob/main/docs/windows-v1.5.md),
+and [changelog](https://github.com/ParkerHwang/OpenSocrates/blob/main/CHANGELOG.md)
+for version-specific details. Bug reports should describe the observed failure
+and environment without private prompts, transcripts, or unsanitized logs.

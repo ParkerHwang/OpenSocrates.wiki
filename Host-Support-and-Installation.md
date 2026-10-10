@@ -1,95 +1,99 @@
 # Host Support and Installation
 
-Host capabilities are intentionally reported per surface. Shared code or a successful package test does not establish that every host delivers hooks in production.
+These commands describe OpenSocrates 1.5.0. Use Node.js 20+ and make the chosen
+host available with its required login and permissions. Native runtimes are
+bundled; installation does not require Python. Windows native installation uses
+Windows PowerShell.
 
-## Current support matrix
+| Host surface | Platform and delivery |
+|---|---|
+| Codex | Apple-silicon Mac and Windows x64; existing hooks/controller/native runtime |
+| Claude Code CLI / Desktop local Code | Apple-silicon Mac only; stateless native entry; Claude CLI and plugin/hook permissions required |
+| Claude web Chat / Desktop Chat / Cowork | Portable content-only account ZIP exported on Mac or Windows; upload and enable in the account |
+| Antigravity conversation application | Apple-silicon Mac and Windows x64; owned workspace or global rule/skill |
 
-| Host surface | Automatic selection | Explicit user entry | Current evidence boundary |
-|---|---:|---|---|
-| Codex CLI and Desktop | Discovery hook after approval; agent-directed decision retrieval | OpenSocrates plugin | Native package checks; historical P11 in-request native observation; current GUI and submit-hook delivery unverified |
-| Claude Code CLI / desktop Local / Cowork | Discovery where plugin hooks run; agent-directed retrieval | `/opensocrates:opensocrates` | Current package contracts; older live receipts do not validate the new flow |
-| Claude web and Desktop Chat | No hooks | `/opensocrates` standalone skill | Archive export and reference integrity; current cloud upload/activation unvalidated |
-| Google Antigravity | Explicit skill | `opensocrates` | Generated package contracts |
-| Cursor | Skill discovery | `/opensocrates` | Generated package contracts |
-| Grok Build | Native skill discovery | `/opensocrates` | Current package contracts; prior live evidence is historical |
-| OpenCode | Existing same-turn bridge and native fallback | `opensocrates` | Package/bridge regression; current live behavior unvalidated |
+Native Windows Claude Code is outside v1.5 scope. Cursor, Grok Build, OpenCode,
+and retired legacy integrations are not current install targets. CLI, Desktop,
+Chat, Cowork, workspace, and global behavior require their own evidence.
 
-The native plugin launchers in the current release support `darwin-arm64` only. macOS Intel, Linux, and Windows launchers and runtimes are not shipped or supported by the current stable release.
-
-## Prerequisites
-
-- Node.js 20 or later.
-- Apple-silicon macOS for the current native packages.
-- A supported authenticated host CLI:
-  - Claude Code 2.1.205 or later and the `claude` command.
-  - An OAuth-authenticated `codex` command.
-
-## Install all detected hosts
+## Codex
 
 ```sh
-npx --yes opensocrates@1.3.1 install --host all
+npx --yes opensocrates@1.5.0 install --host codex
+npx --yes opensocrates@1.5.0 status --host codex
+npx --yes opensocrates@1.5.0 update --host codex
 ```
 
-The all-host path performs every preflight before activation, verifies and stages the ready host packages, and applies one transaction. If one host activation fails, already changed hosts are restored.
+Review the seven OpenSocrates hooks in an interactive session, then start a fresh
+conversation. Non-interactive execution may skip untrusted hooks. The default
+host and `--host all` still select Codex; **all does not install the new profiles**.
+Opt-in macOS automatic updates remain in the Codex lane. Windows updates are
+manual. See the platform guides for removal, purge, and explicit trust reset.
 
-Use the same scope for lifecycle commands:
+## Native Claude on Mac
 
 ```sh
-npx --yes opensocrates@1.3.1 status --host all
-npx --yes opensocrates@1.3.1 update --host all
-npx --yes opensocrates@1.3.1 remove --host all
+npx --yes opensocrates@1.5.0 install --host claude
+npx --yes opensocrates@1.5.0 status --host claude
 ```
 
-> Replace the pinned version above with the current version shown in [GitHub Releases](https://github.com/ParkerHwang/OpenSocrates/releases) or the repository README. This page does not supersede tagged release instructions.
+Review host permissions and start a fresh local Code session. Ordinary requests
+need no repeated slash command. Cloud, SSH, and WSL Code sessions are outside
+this native claim. Use explicit `update`, `diagnose`, `disable`, `enable`, or
+`remove` with the same host. Updates preserve disabled state.
 
-## Install one host
+## Antigravity workspace or global content
+
+Choose an existing absolute workspace directory:
 
 ```sh
-# Codex is the backward-compatible default
-npx --yes opensocrates@1.3.1 install
-npx --yes opensocrates@1.3.1 install --host codex
-
-# Claude
-npx --yes opensocrates@1.3.1 install --host claude
+npx --yes opensocrates@1.5.0 install --host antigravity --workspace /absolute/path/to/workspace
+npx --yes opensocrates@1.5.0 status --host antigravity --workspace /absolute/path/to/workspace
 ```
 
-A host-specific update can intentionally create version drift. A later `update --host all` reconciles all hosts recorded in desired state.
+On Windows, use an absolute local-drive path and quote it:
 
-## Automatic updates
+```powershell
+npx --yes opensocrates@1.5.0 install --host antigravity --workspace "C:\Work\Reading Workshop"
+```
 
-Automatic updates are opt-in. On macOS, a LaunchAgent performs a bounded hourly poll while desired-state policy applies the configured update interval, 24 hours by default, with jitter and a single-instance lock.
+Omit `--workspace` for global scope. Keep the same scope for update, diagnose,
+disable, enable, and remove; avoid duplicate workspace/global entry. The driver
+preserves `GEMINI.md`, `AGENTS.md`, and unrelated rules. Start a fresh conversation
+after lifecycle changes because loaded context survives file removal.
+
+## Claude account content
+
+Export a verified skill ZIP to a new absolute filename in an existing folder:
 
 ```sh
-npx --yes opensocrates@1.3.1 auto-update enable --host all
-npx --yes opensocrates@1.3.1 auto-update status --host all
-npx --yes opensocrates@1.3.1 auto-update disable --host all
+npx --yes opensocrates@1.5.0 export --host claude-chat --output /absolute/path/to/opensocrates-1.5.0-account.zip
 ```
 
-Major-version upgrades are blocked unless explicitly allowed. Updater receipts contain only bounded lifecycle result fields; they do not record prompts, transcripts, credentials, or workspace paths.
+On Windows, use a quoted local-drive filename, for example
+`"C:\Work\OpenSocrates Exports\opensocrates-1.5.0-account.zip"`.
+Upload and enable it through Claude's **Customize > Skills** interface. Back up
+an existing OpenSocrates account skill and its enabled state before replacement.
+Do not upload the native Claude ZIP. Account `verify`/`export` are local actions;
+account activation, updates, and removal happen through Claude's interface.
 
-## Claude Chat installation
+Selection is model-directed and may be missed; an explicit OpenSocrates request
+can retry it. The account ZIP provides no hooks or every-message enforcement.
 
-Claude web and Desktop Chat cannot run plugin hooks. Download the release asset named like `opensocrates-<version>-claude-chat-skills.zip`, then use **Customize → Skills → Upload skill**. This exposes one `/opensocrates` entry. Automatic per-prompt selection and the hook-based grounding gate are unavailable on Chat surfaces.
+## Lifecycle and verification boundaries
 
-## Verify an installation
+New Claude/Antigravity profiles have no purge, trust-reset, or automatic-update
+route. Old multi-host installations are not silently adopted or erased; reconcile
+their origin and ownership using the installer version that owned them.
+`status`/`diagnose` report registration and integrity, not automatic delivery,
+complete reading, application, or result quality.
 
-1. Run `status` for the intended host scope.
-2. Run the packaged `diagnose` command to inspect capability state and installed-file verification.
-3. For Codex, approve OpenSocrates hooks once in an interactive session before relying on automatic selection.
-4. Treat `unknown`, unavailable receipts, and missing live probes as unknown, not success.
-5. When preparing a release, use the clean-machine procedure linked from the README rather than a development-machine smoke test alone.
+Without local asset flags, install/update/verify/export download the pinned
+release archive and checksum. Paired `--asset` and `--checksum` provide the
+documented local-archive alternative. Follow the
+[Mac guide](https://github.com/ParkerHwang/OpenSocrates/blob/main/docs/macos-v1.5.md)
+or [Windows guide](https://github.com/ParkerHwang/OpenSocrates/blob/main/docs/windows-v1.5.md)
+for exact paths, lifecycle, and recovery instructions.
 
-## Troubleshooting boundaries
-
-- A selection timeout or host error passes through without blocking the task.
-- Claude reporting installed but disabled is drift; an install or update attempts to enable the verified package again.
-- OpenSocrates does not terminate running Claude or Codex sessions during update; new tasks load the reconciled version.
-- Do not publish raw prompts, transcripts, credentials, private paths, or unsanitized host logs in an issue.
-
-## Related material
-
-- [Stable installation instructions](https://github.com/ParkerHwang/OpenSocrates#install)
-- [Releases](https://github.com/ParkerHwang/OpenSocrates/releases)
-- [Clean-machine acceptance](https://github.com/ParkerHwang/OpenSocrates/blob/main/docs/clean-machine-acceptance.md)
-- [[Architecture]]
+- [v1.5.0 assets](https://github.com/ParkerHwang/OpenSocrates/releases/tag/v1.5.0)
 - [[Validation-and-Evidence]]

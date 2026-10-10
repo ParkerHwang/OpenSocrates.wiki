@@ -1,94 +1,72 @@
 # Architecture
 
-OpenSocrates connects supported host surfaces to an authored reasoning catalog while keeping selection bounded, local, and fail-open.
+OpenSocrates connects supported host entry points to complete authored methods.
+The active agent remains responsible for the task and its judgments.
 
-## Current decision-point flow
-
-The v1.3 default Claude/Codex submission hook delivers discovery guidance. The
-active agent requests eligible methods when a judgment needs them, including later
-judgments within the same request. The content-only native decision command uses
-declared features, emits full canonical content and starts no separate model or
-network request. Mechanical work returns no intervention. `--stream` retains
-volatile availability state, invalidated by a context/epoch change or process end.
-Reading acknowledgments are `agent_reported`; actual application stays unverified.
-
-Other hosts keep their documented skill/bridge delivery model. See the current
-[delivery guide](https://github.com/ParkerHwang/OpenSocrates/blob/main/docs/decision-points.md).
-
-## Retained legacy adapter flow
-
-The selector subprocess and artifact lifecycle below describe the compatibility
-adapter, not the default v1.3 decision-point path.
+## Current v1.5 flow
 
 ```text
-User request
-  -> host hook or explicit /opensocrates entry
-  -> fresh host-native selector
-  -> intervene or pass through
-  -> selected method IDs and complete authored content
-  -> owner-only temporary artifact
-  -> bounded hidden context for the active task
-  -> grounding receipt where supported
-  -> turn/session cleanup
+Normal task
+  -> trusted native entry, standing rule, or account-selected skill
+  -> controller and supplemental reader guide when relevant
+  -> materially changed judgment and eligibility check
+  -> complete canonical procedure read
+  -> applicable method used in the requested result
+  -> conditional Powered by OpenSocrates attribution
 ```
 
-## Main components
+Entry, emitted content, reading, and application are different events. An empty
+eligible selection is valid. It does not authorize bypassing contraindications
+through direct file lookup. Runtime unavailability permits the documented
+complete-reference fallback while keeping all task constraints intact.
 
-### Host integration
+## Delivery profiles
 
-Claude and Codex adapters receive lifecycle events, normalize the request envelope, invoke selection, and deliver selected content using host-supported mechanisms. Host behavior differs, so capability claims are tracked per surface rather than inferred from shared code.
+| Profile | Entry and content boundary |
+|---|---|
+| Codex | Existing hooks and native decision runtime on Mac/Windows; deterministic `catalog`/`select` first, with a scoped complete-reference fallback |
+| Native Claude | Bounded stateless SessionStart/UserPromptSubmit entry on Apple-silicon Mac; installed controller, guides, and complete references |
+| Claude account | One content-only skill for web Chat, Desktop Chat, and Cowork; host-model selection can miss it |
+| Antigravity | Owned standing rule plus progressively read skill content, in one workspace or global scope; conversation-app loading is a separate observation |
 
-### Selector
+The native Claude entry reads no transcript, initializes no database, and calls
+no extra selector model. Its Stop/SessionEnd actions are no-ops: there is no
+read-repair gate or native application receipt. Account and Antigravity packages
+contain no executable runtime or hooks. Native Windows Claude Code is excluded.
 
-The selector is a fresh host-native model process. It decides whether intervention is warranted and selects from the authored catalog. It has a 30-second internal deadline, does not retry, and does not maintain a selector conversation between user turns.
+The default decision command uses declared closed routing features and makes
+no separate model, network, or authentication request. Its optional stream keeps
+volatile, context-scoped availability assertions. Reading acknowledgments are
+`agent_reported`; `applied` remains `unverified`. Compaction or handoff invalidates
+availability assertions as described in the canonical
+[decision-point guide](https://github.com/ParkerHwang/OpenSocrates/blob/main/docs/decision-points.md).
 
-Claude selection runs in safe mode with built-in and MCP tools disabled. Managed policy settings and policy-configured hooks remain part of the host trust boundary. Codex can use bounded transcript context unless transcript access is disabled.
+## Canonical content and attribution
 
-### Authored content
+Canonical methods live in `content/methods/`; shared reader/decision guidance
+lives in `plugin-src/shared/`, and host templates in `plugin-src/<host>/`.
+Generators preserve the 48 methods, 96 EN/KO procedure bodies, Method IDs,
+revisions, and source identities across delivery profiles.
 
-The `content/` tree contains policies, localization, method theory, procedures, and examples. The catalog currently includes 48 systems. Generated bundles must be changed through canonical source files and repository generators, not edited in generated output alone.
+Only an eligible, completely read, actually applied canonical method qualifies
+for the exact final line `Powered by OpenSocrates`. Unread, ineligible, abandoned,
+or unapplied methods, reader guidance alone, and mechanical work do not qualify.
+Internal identities remain in the current context and existing permitted
+evidence. The visible line adds no persistent logging or application proof.
 
-### Instruction artifact
+## Compatibility and trust
 
-When selection succeeds, OpenSocrates writes authored content to an owner-only Markdown artifact. The preferred Claude location is an ignored `.opensocrates` area in the current workspace; an owner-only OS temporary directory is the fallback. The artifact contains authored OpenSocrates content, not the raw prompt, transcript, workspace data, credentials, or selector reasoning.
+The retained legacy **Codex** selector/artifact adapter is separate from the
+default decision path and new Claude profile. Its bounded selector and native
+read callback do not prove method application. Earlier Claude payload receipts,
+Stop repair, and six-host adapters are historical behavior, not v1.5 Claude
+capabilities. See [SECURITY.md](https://github.com/ParkerHwang/OpenSocrates/blob/main/SECURITY.md).
 
-### Grounding gate
+The installer verifies archive inventories and owns only its documented files
+and registrations. Lifecycle operations preserve unrelated settings and use
+bounded rollback. Checksums detect corruption; they do not authenticate a
+payload and manifest both replaced by an attacker. `--host all` remains the
+Codex lane, with explicit selection required for new profiles.
 
-Supported Claude hook surfaces use a read-only `PostToolUse(Read)` callback to record a keyed receipt for the exact current-turn artifact after a successful full-file read reaches its terminal marker. A missing receipt can request one bounded repair pass at `Stop`. The gate fails open and is evidence of the callback and marker, not proof that every byte was semantically understood.
-
-Claude Chat surfaces do not execute plugin hooks, so they provide an explicit skill entry without automatic selection or the hook-based grounding gate.
-
-### Lifecycle and cleanup
-
-Turn artifacts and receipts are removed at `Stop`. A later `UserPromptSubmit` removes prior turn trees if Stop did not arrive, `SessionEnd` removes remaining session state, and `SessionStart` removes sufficiently old crash leftovers.
-
-### Installer and desired state
-
-The dependency-free Node.js installer downloads a tagged release, verifies release and file checksums, stages host packages, and activates them transactionally. Multi-host operations complete preflight checks before mutation and restore hosts already changed if activation fails. Desired version, channel, installed hosts, and bounded updater receipts live in owner-only local state.
-
-## Trust boundaries
-
-| Boundary | OpenSocrates guarantee | Outside the guarantee |
-|---|---|---|
-| Host model | Uses the existing authenticated Claude or Codex service | Host processing remains subject to that provider's terms and controls |
-| Local records | No prompt, transcript, credentials, workspace content, or selector reasoning in OpenSocrates records | Other local software, backup, or sync tools may observe files they are permitted to read |
-| Checksums | Detect changed or damaged installed files | Not a signature against an attacker who replaces the whole package and manifest |
-| Grounding receipt | Authenticates an expected successful read callback and terminal marker | Does not prove complete semantic delivery or correct reasoning |
-| Availability | Failure does not block the user's task | Selection can silently pass through when a host or hook is unavailable |
-
-## Design invariants
-
-- No OpenSocrates backend or telemetry.
-- No API key required by OpenSocrates.
-- Raw user content is not written to OpenSocrates diagnostics or artifacts.
-- Selection is bounded and non-persistent.
-- Failed selection is pass-through, not a task failure.
-- Generated assets are reproducible from canonical sources.
-- Capability and validation levels must remain explicit and evidence-backed.
-
-## Related material
-
-- [README architecture and use notes](https://github.com/ParkerHwang/OpenSocrates#use)
-- [SECURITY.md](https://github.com/ParkerHwang/OpenSocrates/blob/main/SECURITY.md)
-- [Repository documentation](https://github.com/ParkerHwang/OpenSocrates/tree/main/docs)
+- [[Host-Support-and-Installation]]
 - [[Validation-and-Evidence]]

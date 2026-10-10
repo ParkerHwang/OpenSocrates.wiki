@@ -1,113 +1,70 @@
 # Development and Release Workflow
 
-OpenSocrates uses issue-driven development, protected-main pull requests, reproducible generation, explicit evidence levels, and clean-machine release acceptance.
+Use versioned source, GitHub issues/PRs, exact commit SHAs, and required Actions
+as durable shared state. The Wiki explains the system; it does not override
+tagged documentation, source, or security policy.
 
 ## Choose the right place
 
 | Need | Use |
 |---|---|
-| Reproducible defect or capability gap | GitHub Issue |
-| Proposed code, content, schema, installer, or documentation change | Pull Request |
-| Cross-cutting status and prioritization | GitHub Project |
-| Stable conceptual or operational explanation | Wiki |
-| Version-controlled procedure, fixture, or evidence receipt | `docs/` in the repository |
-| Security vulnerability | Private process in `SECURITY.md` |
+| Reproducible defect or concrete feature need | GitHub Issue |
+| Source, content, schema, installer, or documentation change | Pull Request |
+| Portfolio status and priorities | GitHub Project |
+| Stable orientation | Wiki |
+| Reproducible procedure or sanitized evidence | Repository `docs/` / `evals/` |
+| Vulnerability | Private process in SECURITY.md |
 
-## Issue quality
+Read [AGENTS.md](https://github.com/ParkerHwang/OpenSocrates/blob/main/AGENTS.md)
+and [CONTRIBUTING.md](https://github.com/ParkerHwang/OpenSocrates/blob/main/CONTRIBUTING.md)
+before editing. Search existing issues/PRs, confirm the affected surface and
+acceptance criteria, and work from current protected `main` on a focused branch.
+Do not push repository changes directly to `main`.
 
-A useful issue should include:
+## Canonical changes and validation
 
-- the affected host and exact surface;
-- OpenSocrates, host, operating-system, and architecture versions;
-- expected behavior and observed behavior;
-- minimal reproducible steps;
-- the evidence level actually observed;
-- privacy-safe diagnostics or receipts only;
-- explicit acceptance criteria.
+Runtime changes belong in `src/opensocrates/`, authored methods in
+`content/methods/`, schemas in `schemas/source/`, and distribution templates in
+`plugin-src/<host>/`. Shared reader/decision guidance is in `plugin-src/shared/`.
+Regenerate derived outputs from their sources and keep EN/KO semantics aligned.
+Do not hand-edit generated files or commit native release binaries.
 
-Never post credentials, raw private prompts, transcripts, proprietary workspace content, private paths, or unsanitized host logs.
+Run the focused checks appropriate to the change and the source-level suite
+specified in CONTRIBUTING.md. Native Mac release/package gates and Windows
+native package/lifecycle checks have separate environments. Record exact
+commands and results against the reported commit; never report an unrun command
+as passed. Required live evidence remains distinct from offline CI.
 
-Recommended title prefixes:
+Open incomplete work as Draft. A reviewable PR states the concrete behavior,
+linked issue or maintenance reason, validation, privacy/rollback impact, evidence
+level, and remaining limitations. Keep its description current. Merge only when
+required checks and review conditions are satisfied.
 
-- `[P0]`: release-blocking security, privacy, or destructive failure;
-- `[P1]`: major correctness, installation, rollback, or grounding failure;
-- `[P2]`: meaningful reliability, UX, or documentation gap;
-- `[P3]`: bounded improvement or cleanup;
-- `[Feature]`: user-facing capability proposal.
+## Release publication
 
-## Branch and pull-request flow
+1. Freeze the intended source identity and synchronized generated content.
+2. Pass the applicable source, native build, package, installer, and security gates.
+3. Assemble the supported Mac/Windows assets, manifests, SBOMs, and checksums.
+4. Make README, platform guides, changelog, release notes, and support wording
+   agree with the implementation and recorded evidence.
+5. Publish an immutable tagged GitHub release through the authorized release flow.
+6. Verify public asset bytes and identities before publishing the matching npm version.
+7. Synchronize the Wiki and other public entry points with that release.
 
-1. Start from an issue or a clearly documented maintenance need.
-2. Create a focused branch from the current protected `main`.
-3. Modify canonical source files. Do not patch generated outputs without updating their source and generator.
-4. Run the relevant focused tests, then the repository-wide gates.
-5. Open a pull request with summary, claim boundary, validation performed, and known missing evidence.
-6. Keep incomplete or unvalidated work as Draft.
-7. Link the issue and add the PR to the OpenSocrates Development project.
-8. Merge only after required checks pass and review/release conditions are satisfied.
+Publication is separate from a merged PR or successful CI. Account activation,
+authenticated host delivery, clean-machine acceptance, and useful-result
+observations retain their actual evidence status; an unavailable application
+receipt is not a new universal release or task-completion requirement.
 
-Direct pushes to `main` are not the normal workflow. The branch is protected and repository changes should go through a pull request with its required status checks.
+## Durable handoff
 
-## Standard local checks
+Every handoff should state: **current commit; completed behavior; exact verified
+commands/results; checks not run and why; next actions; known limitations**.
+Preserve failures and recovery paths without private user data. The revised
+v1.5 release builds on the v1.4 Codex foundation; withdrawn PR #95 is historical
+evidence and must not be merged, cherry-picked, or copied into the new baseline.
 
-```sh
-make bootstrap
-make format-check
-make lint
-make generated-check
-make content-check
-make docs-check
-make security-scan
-make smoke
-npm test
-npm pack --dry-run
-make release-check
-```
-
-Run focused selector, hook, schema, installer, lifecycle, and packaging tests when the change touches those boundaries. A generic green suite does not replace a required authenticated or clean-machine host probe.
-
-## Generated content discipline
-
-- Edit canonical schemas under `schemas/source/`, then regenerate `schemas/v1/`.
-- Edit canonical authored content and templates, then regenerate host bundles.
-- Include generated diffs in the same PR as their canonical source change.
-- Keep release binaries and intermediate build output out of Git history; publish release assets through GitHub Releases.
-- Verify generated files are deterministic with `make generated-check`.
-
-## Pull request checklist
-
-- [ ] The user need or defect is clearly stated.
-- [ ] The change is scoped and linked to an issue when appropriate.
-- [ ] Canonical sources and generated outputs agree.
-- [ ] Privacy and trust-boundary implications are described.
-- [ ] Capability claims use the correct evidence level.
-- [ ] English and Korean content stay aligned when user-facing text changes.
-- [ ] Failure, rollback, and cleanup paths are tested.
-- [ ] Offline checks pass.
-- [ ] Required authenticated or clean-machine evidence is attached or explicitly marked missing.
-- [ ] Documentation and changelog are updated when behavior changes.
-
-## Release workflow
-
-A release candidate should:
-
-1. freeze the intended source and generated content;
-2. pass all offline repository and packaging gates;
-3. build release assets from source without committing native binaries;
-4. verify archive boundaries, checksums, manifests, and installed-file inventories;
-5. execute the documented clean Apple-silicon Mac acceptance procedure for claimed live host surfaces;
-6. preserve privacy-safe evidence receipts;
-7. update README support wording, changelog, version, and release notes so each claim matches the captured evidence;
-8. tag and publish only after blockers are resolved.
-
-## Definition of done
-
-A change is done when its requested behavior is implemented, deterministic tests pass, generated assets are synchronized, documentation is accurate, privacy and rollback boundaries are preserved, and every public support claim is backed by the stated evidence level. A merged implementation without required host evidence remains implemented, not automatically locally or release validated.
-
-## Related material
-
-- [CONTRIBUTING.md](https://github.com/ParkerHwang/OpenSocrates/blob/main/CONTRIBUTING.md)
 - [SECURITY.md](https://github.com/ParkerHwang/OpenSocrates/blob/main/SECURITY.md)
-- [Repository docs](https://github.com/ParkerHwang/OpenSocrates/tree/main/docs)
+- [v1.5 implementation scope](https://github.com/ParkerHwang/OpenSocrates/blob/main/docs/v1.5.0/IMPLEMENTATION_PLAN.md)
 - [[Validation-and-Evidence]]
 - [[Roadmap]]
